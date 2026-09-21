@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
 
 const require = createRequire(import.meta.url);
 const {
@@ -630,6 +631,85 @@ test("zoned time formatting follows IANA rules and requested precision", () => {
     "13:00:00"
   );
   assert.equal(CITY_PRESETS.eucla.timeZone, "Australia/Eucla");
+});
+
+// 実行環境のtzdbではなく生成データを見ていることを、版差が出る地点で固定します。
+test("zoned time offsets come from the generated table, not the runtime tzdb", () => {
+  // カナダの恒久時制。2025bのtzdbなら11月に-08:00へ戻ってしまう地点です。
+  assert.equal(
+    formatZonedTime(new Date("2026-12-01T12:00:00Z"), "America/Vancouver", true, false, "en-US"),
+    "5:00"
+  );
+  assert.equal(
+    formatZonedTime(new Date("2026-12-01T12:00:00Z"), "America/Edmonton", true, false, "en-US"),
+    "6:00"
+  );
+  // 30分刻みで切り替わる地域も分単位で保持できていることの確認です。
+  assert.equal(
+    formatZonedTime(new Date("2026-10-04T00:00:00Z"), "Australia/Lord_Howe", true, false, "en-US"),
+    "11:00"
+  );
+  // 索引は別名も含むため、正規名と同じ結果になります。
+  const noon = new Date("2026-06-15T00:00:00Z");
+  assert.equal(
+    formatZonedTime(noon, "Asia/Calcutta", true, false, "en-US"),
+    formatZonedTime(noon, "Asia/Kolkata", true, false, "en-US")
+  );
+  // 生成データに無い名前は従来どおり実行環境に任せ、例外にしません。
+  assert.equal(formatZonedTime(noon, "Etc/GMT+5", true, false, "en-US"), "19:00");
+});
+
+test("the offset table covers a bounded window and falls back outside it", () => {
+  const zoneOffsetData = require("../src/timezone-offsets.js");
+  const startYear = new Date(zoneOffsetData.epoch).getUTCFullYear();
+  const endYear = new Date(zoneOffsetData.end).getUTCFullYear();
+  // 表の起点はtzdbの版年と揃っている必要があります。版だけ上げて再生成し忘れるとここで落ちます。
+  const ianaVersion = readFileSync(new URL("../data/iana/version.txt", import.meta.url), "utf8").trim();
+  assert.equal(startYear, Number(ianaVersion.slice(0, 4)));
+  assert.equal(endYear - startYear, 10);
+
+  // 範囲外でも実行環境のtzdbに戻って描画を続けます。値は環境依存なので書式だけ確かめます。
+  const beyond = new Date(Date.UTC(endYear + 5, 5, 15, 12));
+  assert.match(formatZonedTime(beyond, "Europe/Paris", true, false, "en-US"), /^\d{1,2}:\d{2}$/);
+  const before = new Date(Date.UTC(startYear - 5, 5, 15, 12));
+  assert.match(formatZonedTime(before, "Europe/Paris", true, false, "en-US"), /^\d{1,2}:\d{2}$/);
+});
+
+test("the generated offset table agrees with the runtime tzdb for every zone", () => {
+  const zoneOffsetData = require("../src/timezone-offsets.js");
+  const timeZones = Object.keys(zoneOffsetData.zones);
+  const samples = [
+    "2026-01-15T12:00:00Z",
+    "2026-07-15T12:00:00Z",
+    "2026-11-15T12:00:00Z",
+    "2027-03-15T12:00:00Z",
+    "2030-10-04T00:00:00Z",
+    "2032-03-28T02:00:00Z",
+    "2035-07-01T12:00:00Z",
+    "2035-12-31T23:00:00Z"
+  ].map((text) => new Date(text));
+
+  const expected = (date, timeZone) => new Intl.DateTimeFormat("en-US", {
+    timeZone,
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+    hourCycle: "h23"
+  }).formatToParts(date).map((part) => (part.type === "hour"
+    ? part.value.replace(/^0(?=\d)/, "")
+    : part.value)).join("");
+
+  assert.ok(timeZones.length > 400, `expected the full catalog, got ${timeZones.length}`);
+  const mismatches = [];
+  for (const timeZone of timeZones) {
+    for (const date of samples) {
+      const actual = formatZonedTime(date, timeZone, true, false, "en-US");
+      if (actual !== expected(date, timeZone)) {
+        mismatches.push(`${timeZone} @ ${date.toISOString()}: ${actual} != ${expected(date, timeZone)}`);
+      }
+    }
+  }
+  assert.deepEqual(mismatches, []);
 });
 
 test("runtime language helpers support every generated language and English fallback", () => {

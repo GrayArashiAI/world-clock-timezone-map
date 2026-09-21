@@ -44,6 +44,8 @@
   const SAME_CITY_DISTANCE_KM = 15;
   const canonicalTimeZoneCache = new Map();
   const zonedTimeFormatterCache = new Map();
+  const zoneOffsetRuleCache = new Map();
+  const zoneOffsetIndexCache = new Map();
 
   // ブラウザーとNodeテストで同じ生成データを読み込むための共通境界です。
   function loadGeneratedData(globalName, modulePath) {
@@ -67,6 +69,16 @@
   const SUPPORTED_LANGUAGES = Object.keys(RUNTIME_LOCALES);
   const TIME_ZONE_CATALOG_BY_ZONE = new Map(
     Object.entries(cityPresetData.timeZoneCatalog || {})
+  );
+
+  // Wallpaper Engineに載っているCEFのtzdbは数年遅れることがあり、そのままでは表示時刻がずれます。
+  // 生成時に展開した遷移表を読み、オフセットの決定は実行環境のtzdbから切り離します。
+  const zoneOffsetData = loadGeneratedData("WorldClockZoneOffsetData", "./timezone-offsets.js");
+  const ZONE_OFFSET_EPOCH = zoneOffsetData && Number.isFinite(zoneOffsetData.epoch) ? zoneOffsetData.epoch : 0;
+  const ZONE_OFFSET_END = zoneOffsetData && Number.isFinite(zoneOffsetData.end) ? zoneOffsetData.end : 0;
+  const ZONE_OFFSET_RULES = (zoneOffsetData && zoneOffsetData.rules) || [];
+  const ZONE_OFFSET_BY_ZONE = new Map(
+    Object.entries((zoneOffsetData && zoneOffsetData.zones) || {})
   );
 
   function clamp(value, min, max) {
@@ -1068,15 +1080,102 @@
     return (city.names && city.names.en) || city.id;
   }
 
+  // 規則文字列は実際に表示する時間帯の分だけ展開し、起動時に全件を解析しないようにします。
+  function decodeZoneOffsetRule(ruleIndex) {
+    const cached = zoneOffsetRuleCache.get(ruleIndex);
+    if (cached) {
+      return cached;
+    }
+
+    const text = String(ZONE_OFFSET_RULES[ruleIndex] || "0");
+    const separator = text.indexOf("|");
+    const decoded = {
+      base: Number(separator === -1 ? text : text.slice(0, separator)),
+      times: [],
+      offsets: []
+    };
+
+    if (separator !== -1) {
+      let timestamp = ZONE_OFFSET_EPOCH;
+      for (const segment of text.slice(separator + 1).split(",")) {
+        const colon = segment.indexOf(":");
+        timestamp += parseInt(segment.slice(0, colon), 36) * 60000;
+        decoded.times.push(timestamp);
+        decoded.offsets.push(Number(segment.slice(colon + 1)));
+      }
+    }
+
+    zoneOffsetRuleCache.set(ruleIndex, decoded);
+    return decoded;
+  }
+
+  function zoneOffsetRuleIndex(timeZone) {
+    if (zoneOffsetIndexCache.has(timeZone)) {
+      return zoneOffsetIndexCache.get(timeZone);
+    }
+
+    let index = ZONE_OFFSET_BY_ZONE.get(timeZone);
+    if (index === undefined) {
+      // 索引は別名も含みますが、それでも引けない時は生成データ側の正規名で引き直します。
+      const entry = findTimeZoneCatalogEntry(timeZone);
+      if (entry) {
+        index = ZONE_OFFSET_BY_ZONE.get(entry.canonicalTimeZone);
+        if (index === undefined) {
+          index = ZONE_OFFSET_BY_ZONE.get(entry.timeZone);
+        }
+      }
+    }
+
+    const resolved = index === undefined ? null : index;
+    zoneOffsetIndexCache.set(timeZone, resolved);
+    return resolved;
+  }
+
+  function zoneOffsetMinutes(timeZone, timestamp) {
+    // 表が保証する範囲の外は実行環境のtzdbに任せます。表が尽きる頃には実行環境の方が新しいはずです。
+    if (!Number.isFinite(timestamp) || timestamp < ZONE_OFFSET_EPOCH || timestamp >= ZONE_OFFSET_END) {
+      return null;
+    }
+
+    const ruleIndex = zoneOffsetRuleIndex(timeZone);
+    if (ruleIndex === null) {
+      return null;
+    }
+
+    const rule = decodeZoneOffsetRule(ruleIndex);
+    const times = rule.times;
+    if (!times.length || timestamp < times[0]) {
+      return rule.base;
+    }
+
+    // 直近の遷移を二分探索します。表は2101年まで展開済みで、上限を超える心配は実質ありません。
+    let low = 0;
+    let high = times.length - 1;
+    while (low < high) {
+      const middle = (low + high + 1) >> 1;
+      if (times[middle] <= timestamp) {
+        low = middle;
+      } else {
+        high = middle - 1;
+      }
+    }
+    return rule.offsets[low];
+  }
+
   function formatZonedTime(date, timeZone, use24Hour, showSeconds, locale) {
     const safeTimeZone = isValidTimeZone(timeZone) ? timeZone : "UTC";
     const safeLocale = locale || "en-US";
-    const cacheKey = `${safeLocale}\u0000${safeTimeZone}\u0000${use24Hour ? "24" : "12"}\u0000${showSeconds ? "seconds" : "minutes"}`;
+    // オフセットは生成データから引き、Intlには12/24時制や言語ごとの数字の書式だけを任せます。
+    // 生成データに無い時間帯に限り、従来どおり実行環境のtzdbに任せます。
+    const timestamp = Number(date);
+    const offsetMinutes = zoneOffsetMinutes(safeTimeZone, timestamp);
+    const formatterTimeZone = offsetMinutes === null ? safeTimeZone : "UTC";
+    const cacheKey = `${safeLocale}\u0000${formatterTimeZone}\u0000${use24Hour ? "24" : "12"}\u0000${showSeconds ? "seconds" : "minutes"}`;
     let formatter = zonedTimeFormatterCache.get(cacheKey);
     if (!formatter) {
       // 毎秒更新されるため、同じ表示条件のIntlフォーマッターを再利用します。
       formatter = new Intl.DateTimeFormat(safeLocale, {
-        timeZone: safeTimeZone,
+        timeZone: formatterTimeZone,
         hour: "2-digit",
         minute: "2-digit",
         second: showSeconds ? "2-digit" : undefined,
@@ -1085,7 +1184,9 @@
       });
       zonedTimeFormatterCache.set(cacheKey, formatter);
     }
-    return formatter.formatToParts(date).map((part) => {
+
+    const target = offsetMinutes === null ? date : new Date(timestamp + offsetMinutes * 60000);
+    return formatter.formatToParts(target).map((part) => {
       if (part.type !== "hour") {
         return part.value;
       }

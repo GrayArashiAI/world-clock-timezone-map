@@ -1,4 +1,5 @@
 const offsetFormatterCache = new Map();
+const offsetNameFormatterCache = new Map();
 
 export function parseZoneTab(text) {
   return String(text || "")
@@ -178,6 +179,100 @@ function locateHourlyTransition(timeZone, start, end, previousOffset) {
     }
   }
   return { timestamp: end, offset: offsetMinutesAt(timeZone, new Date(end)) };
+}
+
+// 壁紙の実行環境（Wallpaper EngineのCEF）のtzdbは更新が遅く、表示時刻が生成データとずれます。
+// 将来の全遷移をここで展開しておけば、実行時は表引きだけで済み、環境のtzdb版に左右されません。
+export function buildZoneOffsetRules({ timeZones, startYear, endYear }) {
+  const epoch = Date.UTC(startYear, 0, 1);
+  const end = Date.UTC(endYear, 0, 1);
+  const rules = [];
+  const ruleIndexes = new Map();
+  const zones = {};
+
+  for (const timeZone of timeZones) {
+    const encoded = encodeZoneOffsetRule(timeZone, epoch, end);
+    if (!ruleIndexes.has(encoded)) {
+      ruleIndexes.set(encoded, rules.length);
+      rules.push(encoded);
+    }
+    zones[timeZone] = ruleIndexes.get(encoded);
+  }
+
+  // endは表が保証する範囲の終わりです。範囲外は実行環境のtzdbに戻します。
+  return { epoch, end, rules, zones };
+}
+
+// 「基準オフセット|前の遷移からの経過分(36進):新オフセット, ...」という形に畳みます。
+// 夏時間の規則が同じ時間帯は文字列が完全に一致するため、規則単位で共有できます。
+function encodeZoneOffsetRule(timeZone, epoch, end) {
+  let previousName = offsetNameAt(timeZone, epoch);
+  const base = parseOffsetName(timeZone, previousName);
+  const segments = [];
+  let previousTimestamp = epoch;
+
+  for (let timestamp = epoch + 86400000; timestamp < end; timestamp += 86400000) {
+    const name = offsetNameAt(timeZone, timestamp);
+    if (name === previousName) {
+      continue;
+    }
+
+    // 日次走査で変化した日を見つけ、その前日からの1日を分単位で二分探索します。
+    // ラムダン中の夏時間中断など1週間ほどの短い区間もあるため、間引かずに毎日調べます。
+    const transition = locateMinuteTransition(timeZone, timestamp - 86400000, timestamp, previousName);
+    const elapsedMinutes = (transition - previousTimestamp) / 60000;
+    segments.push(`${elapsedMinutes.toString(36)}:${parseOffsetName(timeZone, name)}`);
+    previousTimestamp = transition;
+    previousName = name;
+  }
+
+  return segments.length ? `${base}|${segments.join(",")}` : String(base);
+}
+
+// formatToPartsは配列を作る分だけ遅く、75年分の日次走査では無視できない差になります。
+// format()は日付も返すので、比較にはGMT以降だけを切り出して使います。
+function offsetNameAt(timeZone, timestamp) {
+  let formatter = offsetNameFormatterCache.get(timeZone);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat("en-US", {
+      timeZone,
+      timeZoneName: "longOffset"
+    });
+    offsetNameFormatterCache.set(timeZone, formatter);
+  }
+
+  const text = formatter.format(timestamp);
+  return text.slice(text.indexOf("GMT"));
+}
+
+function parseOffsetName(timeZone, text) {
+  if (text === "GMT") {
+    return 0;
+  }
+  const match = text.match(/^GMT([+-])(\d{1,2}):(\d{2})$/);
+  if (!match) {
+    throw new Error(`Cannot parse UTC offset for ${timeZone}: ${text}`);
+  }
+  const minutes = Number(match[2]) * 60 + Number(match[3]);
+  return match[1] === "-" ? -minutes : minutes;
+}
+
+// ロードハウ島のように0時30分に切り替わる地域があるため、時間単位ではなく分単位まで詰めます。
+function locateMinuteTransition(timeZone, start, end, previousName) {
+  let low = start;
+  let high = end;
+  while (high - low > 60000) {
+    const middle = low + Math.floor((high - low) / 120000) * 60000;
+    if (middle <= low) {
+      break;
+    }
+    if (offsetNameAt(timeZone, middle) === previousName) {
+      low = middle;
+    } else {
+      high = middle;
+    }
+  }
+  return high;
 }
 
 export function buildZoneCoordinateRecords(zone1970Text, zoneText, backwardText = "") {

@@ -10,10 +10,15 @@ import {
   buildLocalizedCityRecords,
   buildTimeZoneCityRecords,
   buildZoneCoordinateRecords,
+  buildZoneOffsetRules,
   findDuplicateCountryRules,
   sortCityRecords,
   validateCuratedCityList
 } from "./timezone-generator-lib.mjs";
+
+// tzdbの将来規則は現行規則が続く前提の推定で、遠い年ほど当たりません。
+// ここを過ぎたら実行環境のtzdbに戻しますが、その頃のCEFは2026cより新しいはずで、劣化にはなりません。
+const OFFSET_RULE_YEARS = 10;
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const readText = (path) => readFileSync(join(root, path), "utf8");
@@ -62,6 +67,18 @@ writeGeneratedModule(
   "WorldClockCityPresetData",
   createPresetData(version, cities, timeZoneCities),
   "都市プリセット"
+);
+
+// 別名も同じ規則を指す索引に含め、実行時に別名を正規化しなくても引けるようにします。
+writePlainModule(
+  "src/timezone-offsets.js",
+  "WorldClockZoneOffsetData",
+  buildZoneOffsetRules({
+    timeZones: zones.map((zone) => zone.timeZone),
+    startYear: Number(version.slice(0, 4)),
+    endYear: Number(version.slice(0, 4)) + OFFSET_RULE_YEARS
+  }),
+  "タイムゾーンオフセット"
 );
 
 generateProjectJson(cities);
@@ -155,6 +172,21 @@ function writeGeneratedModule(relativePath, globalName, data, subject) {
     "      names: expandedNameSets[nameIndex]",
     "    };",
     "  }",
+    "}(typeof globalThis !== \"undefined\" ? globalThis : this));",
+    ""
+  ].join("\n");
+  writeFileSync(join(root, relativePath), content, "utf8");
+}
+
+function writePlainModule(relativePath, globalName, data, subject) {
+  const content = [
+    `// このファイルはIANA tzdb ${version}から生成された${subject}データです。`,
+    "(function attachGeneratedData(root) {",
+    `  const data = ${JSON.stringify(data)};`,
+    "  if (typeof module !== \"undefined\" && module.exports) {",
+    "    module.exports = data;",
+    "  }",
+    `  root.${globalName} = data;`,
     "}(typeof globalThis !== \"undefined\" ? globalThis : this));",
     ""
   ].join("\n");
