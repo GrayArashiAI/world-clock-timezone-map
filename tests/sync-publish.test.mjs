@@ -16,6 +16,7 @@ import {
 import { tmpdir } from "node:os";
 import { dirname, join, relative, sep } from "node:path";
 import {
+  publishLayout,
   resolvePublishFiles,
   syncPublish
 } from "../scripts/sync-publish-lib.mjs";
@@ -243,10 +244,13 @@ test("syncPublish rejects identical or nested development and publish paths", as
   await createSource(sourceRoot);
   await writeFile(join(root, "project.json"), "{}\n");
 
+  // リポジトリ内は publish/ の下だけ許可します。src/ や publish/ 自体を置き換えると開発側が消えます。
   for (const [source, destination] of [
     [sourceRoot, sourceRoot],
     [sourceRoot, root],
-    [sourceRoot, join(sourceRoot, "publish")]
+    [sourceRoot, join(sourceRoot, "publish")],
+    [sourceRoot, join(sourceRoot, "src")],
+    [sourceRoot, join(sourceRoot, "docs", "content")]
   ]) {
     await assert.rejects(
       syncPublish({ sourceRoot: source, publishRoot: destination }),
@@ -254,6 +258,26 @@ test("syncPublish rejects identical or nested development and publish paths", as
     );
   }
   assert.equal((await stat(join(sourceRoot, "src", "main.js"))).isFile(), true);
+});
+
+test("syncPublish writes the repository publish layout without touching sources", async (t) => {
+  const root = await createFixtureRoot(t);
+  const sourceRoot = join(root, "source");
+  await createSource(sourceRoot);
+  const layout = publishLayout(sourceRoot);
+  await mkdir(layout.outputRoot, { recursive: true });
+  await writeFile(layout.vdfPath, "previous vdf\n");
+
+  const result = await syncPublish({ sourceRoot, publishRoot: layout.contentRoot });
+  const expectedFiles = await resolvePublishFiles(sourceRoot);
+
+  assert.equal(layout.contentRoot, join(sourceRoot, "publish", "content"));
+  assert.equal(layout.vdfPath, join(sourceRoot, "publish", "workshop.vdf"));
+  assert.deepEqual(result.files, expectedFiles);
+  assert.deepEqual(await listRelativeFiles(layout.contentRoot), [...expectedFiles].sort());
+  // 退避用の一時フォルダーが残らず、隣の VDF も消えないこと。
+  assert.deepEqual((await readdir(layout.outputRoot)).sort(), ["content", "workshop.vdf"]);
+  assert.equal(await readFile(join(sourceRoot, "src", "main.js"), "utf8"), "development:src/main.js\n");
 });
 
 test("syncPublish works while another process uses the publish directory", async (t) => {

@@ -15,6 +15,9 @@
 /coverage/
 /.nyc_output/
 
+# 工坊への発行物(npm run steam:prepare / sync:publish が毎回作り直します)
+/publish/
+
 # 一時的なビルド出力
 /dist/
 /tmp/
