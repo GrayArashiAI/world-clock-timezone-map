@@ -140,6 +140,25 @@ test("syncPublish replaces the destination with runtime files and preserves Work
   );
 });
 
+test("syncPublish can ignore a stale publish project for steamcmd uploads", async (t) => {
+  const root = await createFixtureRoot(t);
+  const sourceRoot = join(root, "source");
+  const publishRoot = join(root, "publish");
+  await createSource(sourceRoot);
+  await mkdir(publishRoot, { recursive: true });
+  await writeFile(join(publishRoot, "project.json"), `${JSON.stringify({
+    description: "Stale description",
+    workshopid: "123456789"
+  })}\n`);
+
+  await syncPublish({ sourceRoot, publishRoot, preserveWorkshopMetadata: false });
+
+  assert.equal(
+    await readFile(join(publishRoot, "project.json"), "utf8"),
+    await readFile(join(sourceRoot, "project.json"), "utf8")
+  );
+});
+
 test("syncPublish discovers local runtime files from index.html", async (t) => {
   const root = await createFixtureRoot(t);
   const sourceRoot = join(root, "source");

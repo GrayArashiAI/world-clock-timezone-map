@@ -293,7 +293,14 @@ async function replacePublishDirectory({
   });
 }
 
-export async function syncPublish({ sourceRoot, publishRoot, operations = {} }) {
+// preserveWorkshopMetadata は、Wallpaper Engine が公開用フォルダーの project.json に
+// 書き込んだ説明文などを引き継ぐためのものです。steamcmd で上げる場合は開発側の値だけを使います。
+export async function syncPublish({
+  sourceRoot,
+  publishRoot,
+  operations = {},
+  preserveWorkshopMetadata = true
+}) {
   const resolvedSourceRoot = resolve(sourceRoot);
   const resolvedPublishRoot = resolve(publishRoot);
   const comparedSourceRoot = comparisonPath(resolvedSourceRoot);
@@ -312,11 +319,9 @@ export async function syncPublish({ sourceRoot, publishRoot, operations = {} }) 
     join(resolvedSourceRoot, "project.json"),
     "development"
   );
-  const existingProjectResult = await readProject(
-    join(resolvedPublishRoot, "project.json"),
-    "existing publish",
-    true
-  );
+  const existingProjectResult = preserveWorkshopMetadata
+    ? await readProject(join(resolvedPublishRoot, "project.json"), "existing publish", true)
+    : { project: null, source: null };
   const publishFiles = await resolvePublishFiles(resolvedSourceRoot);
   await validateSourceFiles(resolvedSourceRoot, publishFiles);
 
