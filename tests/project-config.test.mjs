@@ -39,6 +39,17 @@ test("Wallpaper Engine settings expose the supported city and display controls",
   assert.deepEqual(properties.hourformat.options.map((option) => option.value), ["24", "12"]);
   assert.equal(properties.showseconds.type, "bool");
   assert.equal(properties.showterminator.type, "bool");
+  // 現在地は既定で表示し、隠したときは関連する入力欄も設定画面から消します。
+  assert.deepEqual(
+    (({ type, value }) => ({ type, value }))(properties.showcurrentcity),
+    { type: "bool", value: true }
+  );
+  for (const key of ["currentcitytimezone", "currentcityname", "currentcitycoords"]) {
+    assert.equal(properties[key].condition, "showcurrentcity.value", key);
+    assert.equal(properties[key].order > properties.showcurrentcity.order, true, key);
+  }
+  assert.equal(properties.terminatorpixelsize.condition, "showterminator.value");
+  assert.match(mainSource, /showCurrentCity:\s*true/);
   // 晨昏線の粒度は整数の目盛りで、既定はブラウザー側の初期値と揃えます。
   assert.deepEqual(
     (({ type, min, max, step, value }) => ({ type, min, max, step, value }))(properties.terminatorpixelsize),

@@ -247,6 +247,7 @@ function buildLocalization(language, records) {
     ui_layout_pacific: ui.pacific,
     ui_hour_24: ui.hour24,
     ui_hour_12: ui.hour12,
+    ui_show_current_city: ui.showCurrentCity,
     ui_current_city_name: ui.currentCity,
     ui_current_city_coords: ui.coordinates,
     ui_current_city_timezone: ui.timeZone,

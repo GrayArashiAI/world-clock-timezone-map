@@ -13,6 +13,7 @@
   const terminatorCtx = terminatorCanvas.getContext("2d", { alpha: true });
 
   const settings = {
+    showCurrentCity: true,
     currentCityName: "",
     currentCityCoords: "",
     currentCityTimeZone: "",
@@ -123,6 +124,9 @@
   };
 
   function applyWallpaperProperties(properties) {
+    if (properties.showcurrentcity) {
+      settings.showCurrentCity = Boolean(properties.showcurrentcity.value);
+    }
     if (properties.currentcityname) {
       settings.currentCityName = String(properties.currentcityname.value || "");
     }
@@ -179,13 +183,17 @@
   function rebuildCities() {
     const localTimeZone = core.detectLocalTimeZone();
     const parsed = core.parseCustomCities(settings.customCities);
-    const current = core.resolveCurrentCity({
-      name: settings.currentCityName,
-      coords: settings.currentCityCoords,
-      timeZone: settings.currentCityTimeZone,
-      localTimeZone
-    });
+    // 現在地を隠しているときは入力値を解釈せず、補正の警告も出しません。
+    const current = settings.showCurrentCity
+      ? core.resolveCurrentCity({
+        name: settings.currentCityName,
+        coords: settings.currentCityCoords,
+        timeZone: settings.currentCityTimeZone,
+        localTimeZone
+      })
+      : { city: null, errors: [] };
     runtime.cities = core.resolveSelectedCities({
+      showCurrentCity: settings.showCurrentCity,
       currentCity: current.city,
       slots: settings.slots,
       customCities: parsed.cities,

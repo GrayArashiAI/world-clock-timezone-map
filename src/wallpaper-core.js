@@ -1025,12 +1025,15 @@
     const config = options || {};
     const slots = Array.isArray(config.slots) ? config.slots.slice(0, 6) : [];
     const customCities = Array.isArray(config.customCities) ? config.customCities : [];
-    const localTimeZone = config.localTimeZone || detectLocalTimeZone();
-    const currentInput = config.currentCity && config.currentCity.current === true
-      ? config.currentCity
-      : { ...(config.currentCity || {}), localTimeZone };
-    const current = resolveCurrentCity(currentInput).city;
-    const selected = [{ ...current }];
+    const selected = [];
+    // 現在地を隠した場合は先頭に入れず、同じ都市のプリセットもそのまま表示します。
+    if (config.showCurrentCity !== false) {
+      const localTimeZone = config.localTimeZone || detectLocalTimeZone();
+      const currentInput = config.currentCity && config.currentCity.current === true
+        ? config.currentCity
+        : { ...(config.currentCity || {}), localTimeZone };
+      selected.push({ ...resolveCurrentCity(currentInput).city });
+    }
     const appendUnique = (city) => {
       if (selected.some((existing) => isSameCity(existing, city))) {
         return;

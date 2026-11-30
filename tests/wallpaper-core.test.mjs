@@ -173,6 +173,30 @@ test("selected cities preserve priority, slot limits, and meaningful nearby plac
   );
 });
 
+test("hiding the current city drops it without swallowing matching presets", () => {
+  const customTokyo = parseCustomCities(
+    '{"timeZone":"Asia/Tokyo","name":"Custom Tokyo","lat":35.6762,"lon":139.6503}'
+  ).cities[0];
+  const hidden = resolveSelectedCities({
+    showCurrentCity: false,
+    currentCity: { name: "Home", coords: "35.6812,139.7671", timeZone: "Asia/Tokyo" },
+    customCities: [customTokyo],
+    slots: ["tokyo", "london"],
+    localTimeZone: "Asia/Tokyo"
+  });
+  const empty = resolveSelectedCities({
+    showCurrentCity: false,
+    currentCity: null,
+    slots: ["empty", "empty"],
+    localTimeZone: "Asia/Tokyo"
+  });
+
+  // 現在地が消えるので、重複扱いだった東京は手動追加分が残り、プリセットとは重複判定されます。
+  assert.deepEqual(hidden.map((city) => city.id), ["custom-custom-tokyo-1", "london"]);
+  assert.equal(hidden.some((city) => city.current), false);
+  assert.deepEqual(empty, []);
+});
+
 test("IANA coordinate helpers resolve modern, legacy, and fixed-offset zones", () => {
   assert.deepEqual(parseIso6709Coordinate("+3539+13944"), {
     lat: 35.65,

@@ -22,6 +22,7 @@
 				"ui_layout_pacific": "Pacific centered",
 				"ui_hour_24": "24 hour",
 				"ui_hour_12": "12 hour",
+				"ui_show_current_city": "Show my city",
 				"ui_current_city_name": "My city",
 				"ui_current_city_coords": "My coordinates",
 				"ui_current_city_timezone": "My time zone",
@@ -159,6 +160,7 @@
 				"ui_layout_pacific": "太平洋居中",
 				"ui_hour_24": "24 小时",
 				"ui_hour_12": "12 小时",
+				"ui_show_current_city": "显示我的城市",
 				"ui_current_city_name": "我的城市",
 				"ui_current_city_coords": "我的坐标",
 				"ui_current_city_timezone": "我的时区",
@@ -296,6 +298,7 @@
 				"ui_layout_pacific": "太平洋置中",
 				"ui_hour_24": "24 小時",
 				"ui_hour_12": "12 小時",
+				"ui_show_current_city": "顯示我的城市",
 				"ui_current_city_name": "我的城市",
 				"ui_current_city_coords": "我的座標",
 				"ui_current_city_timezone": "我的時區",
@@ -433,6 +436,7 @@
 				"ui_layout_pacific": "太平洋中心",
 				"ui_hour_24": "24時間",
 				"ui_hour_12": "12時間",
+				"ui_show_current_city": "現在地の都市を表示",
 				"ui_current_city_name": "現在地の都市名",
 				"ui_current_city_coords": "現在地の座標",
 				"ui_current_city_timezone": "現在地のタイムゾーン",
@@ -570,6 +574,7 @@
 				"ui_layout_pacific": "태평양 중심",
 				"ui_hour_24": "24시간",
 				"ui_hour_12": "12시간",
+				"ui_show_current_city": "내 도시 표시",
 				"ui_current_city_name": "내 도시",
 				"ui_current_city_coords": "내 좌표",
 				"ui_current_city_timezone": "내 시간대",
@@ -707,6 +712,7 @@
 				"ui_layout_pacific": "Centrado en el Pacífico",
 				"ui_hour_24": "24 horas",
 				"ui_hour_12": "12 horas",
+				"ui_show_current_city": "Mostrar mi ciudad",
 				"ui_current_city_name": "Mi ciudad",
 				"ui_current_city_coords": "Mis coordenadas",
 				"ui_current_city_timezone": "Mi zona horaria",
@@ -844,6 +850,7 @@
 				"ui_layout_pacific": "Центр по Тихому океану",
 				"ui_hour_24": "24 часа",
 				"ui_hour_12": "12 часов",
+				"ui_show_current_city": "Показывать мой город",
 				"ui_current_city_name": "Мой город",
 				"ui_current_city_coords": "Мои координаты",
 				"ui_current_city_timezone": "Мой часовой пояс",
@@ -981,6 +988,7 @@
 				"ui_layout_pacific": "Centralizado no Pacífico",
 				"ui_hour_24": "24 horas",
 				"ui_hour_12": "12 horas",
+				"ui_show_current_city": "Mostrar minha cidade",
 				"ui_current_city_name": "Minha cidade",
 				"ui_current_city_coords": "Minhas coordenadas",
 				"ui_current_city_timezone": "Meu fuso horário",
@@ -1118,6 +1126,7 @@
 				"ui_layout_pacific": "Centralizado no Pacífico",
 				"ui_hour_24": "24 horas",
 				"ui_hour_12": "12 horas",
+				"ui_show_current_city": "Mostrar minha cidade",
 				"ui_current_city_name": "Minha cidade",
 				"ui_current_city_coords": "Minhas coordenadas",
 				"ui_current_city_timezone": "Meu fuso horário",
@@ -1255,6 +1264,7 @@
 				"ui_layout_pacific": "Pazifik zentriert",
 				"ui_hour_24": "24 Stunden",
 				"ui_hour_12": "12 Stunden",
+				"ui_show_current_city": "Eigene Stadt anzeigen",
 				"ui_current_city_name": "Eigene Stadt",
 				"ui_current_city_coords": "Eigene Koordinaten",
 				"ui_current_city_timezone": "Eigene Zeitzone",
@@ -1392,6 +1402,7 @@
 				"ui_layout_pacific": "Centrée sur le Pacifique",
 				"ui_hour_24": "24 heures",
 				"ui_hour_12": "12 heures",
+				"ui_show_current_city": "Afficher ma ville",
 				"ui_current_city_name": "Ma ville",
 				"ui_current_city_coords": "Mes coordonnées",
 				"ui_current_city_timezone": "Mon fuseau horaire",
@@ -1514,419 +1525,6 @@
 		},
 		"properties": {
 			"cityslot1": {
-				"index": 4,
-				"options": [
-					{
-						"label": "ui_city_empty",
-						"value": "empty"
-					},
-					{
-						"label": "ui_city_honolulu",
-						"value": "honolulu"
-					},
-					{
-						"label": "ui_city_adak",
-						"value": "adak"
-					},
-					{
-						"label": "ui_city_anchorage",
-						"value": "anchorage"
-					},
-					{
-						"label": "ui_city_los_angeles",
-						"value": "los_angeles"
-					},
-					{
-						"label": "ui_city_tijuana",
-						"value": "tijuana"
-					},
-					{
-						"label": "ui_city_vancouver",
-						"value": "vancouver"
-					},
-					{
-						"label": "ui_city_phoenix",
-						"value": "phoenix"
-					},
-					{
-						"label": "ui_city_hermosillo",
-						"value": "hermosillo"
-					},
-					{
-						"label": "ui_city_denver",
-						"value": "denver"
-					},
-					{
-						"label": "ui_city_edmonton",
-						"value": "edmonton"
-					},
-					{
-						"label": "ui_city_mexico_city",
-						"value": "mexico_city"
-					},
-					{
-						"label": "ui_city_winnipeg",
-						"value": "winnipeg"
-					},
-					{
-						"label": "ui_city_chicago",
-						"value": "chicago"
-					},
-					{
-						"label": "ui_city_matamoros",
-						"value": "matamoros"
-					},
-					{
-						"label": "ui_city_easter",
-						"value": "easter"
-					},
-					{
-						"label": "ui_city_cancun",
-						"value": "cancun"
-					},
-					{
-						"label": "ui_city_bogota",
-						"value": "bogota"
-					},
-					{
-						"label": "ui_city_rio_branco",
-						"value": "rio_branco"
-					},
-					{
-						"label": "ui_city_lima",
-						"value": "lima"
-					},
-					{
-						"label": "ui_city_toronto",
-						"value": "toronto"
-					},
-					{
-						"label": "ui_city_new_york",
-						"value": "new_york"
-					},
-					{
-						"label": "ui_city_havana",
-						"value": "havana"
-					},
-					{
-						"label": "ui_city_caracas",
-						"value": "caracas"
-					},
-					{
-						"label": "ui_city_manaus",
-						"value": "manaus"
-					},
-					{
-						"label": "ui_city_la_paz",
-						"value": "la_paz"
-					},
-					{
-						"label": "ui_city_halifax",
-						"value": "halifax"
-					},
-					{
-						"label": "ui_city_santiago",
-						"value": "santiago"
-					},
-					{
-						"label": "ui_city_st_johns",
-						"value": "st_johns"
-					},
-					{
-						"label": "ui_city_cayenne",
-						"value": "cayenne"
-					},
-					{
-						"label": "ui_city_sao_paulo",
-						"value": "sao_paulo"
-					},
-					{
-						"label": "ui_city_asuncion",
-						"value": "asuncion"
-					},
-					{
-						"label": "ui_city_buenos_aires",
-						"value": "buenos_aires"
-					},
-					{
-						"label": "ui_city_punta_arenas",
-						"value": "punta_arenas"
-					},
-					{
-						"label": "ui_city_noronha",
-						"value": "noronha"
-					},
-					{
-						"label": "ui_city_azores",
-						"value": "azores"
-					},
-					{
-						"label": "ui_city_reykjavik",
-						"value": "reykjavik"
-					},
-					{
-						"label": "ui_city_casablanca",
-						"value": "casablanca"
-					},
-					{
-						"label": "ui_city_abidjan",
-						"value": "abidjan"
-					},
-					{
-						"label": "ui_city_london",
-						"value": "london"
-					},
-					{
-						"label": "ui_city_lisbon",
-						"value": "lisbon"
-					},
-					{
-						"label": "ui_city_algiers",
-						"value": "algiers"
-					},
-					{
-						"label": "ui_city_lagos",
-						"value": "lagos"
-					},
-					{
-						"label": "ui_city_berlin",
-						"value": "berlin"
-					},
-					{
-						"label": "ui_city_warsaw",
-						"value": "warsaw"
-					},
-					{
-						"label": "ui_city_paris",
-						"value": "paris"
-					},
-					{
-						"label": "ui_city_belgrade",
-						"value": "belgrade"
-					},
-					{
-						"label": "ui_city_rome",
-						"value": "rome"
-					},
-					{
-						"label": "ui_city_madrid",
-						"value": "madrid"
-					},
-					{
-						"label": "ui_city_kaliningrad",
-						"value": "kaliningrad"
-					},
-					{
-						"label": "ui_city_johannesburg",
-						"value": "johannesburg"
-					},
-					{
-						"label": "ui_city_helsinki",
-						"value": "helsinki"
-					},
-					{
-						"label": "ui_city_kyiv",
-						"value": "kyiv"
-					},
-					{
-						"label": "ui_city_bucharest",
-						"value": "bucharest"
-					},
-					{
-						"label": "ui_city_athens",
-						"value": "athens"
-					},
-					{
-						"label": "ui_city_beirut",
-						"value": "beirut"
-					},
-					{
-						"label": "ui_city_jerusalem",
-						"value": "jerusalem"
-					},
-					{
-						"label": "ui_city_cairo",
-						"value": "cairo"
-					},
-					{
-						"label": "ui_city_moscow",
-						"value": "moscow"
-					},
-					{
-						"label": "ui_city_istanbul",
-						"value": "istanbul"
-					},
-					{
-						"label": "ui_city_riyadh",
-						"value": "riyadh"
-					},
-					{
-						"label": "ui_city_nairobi",
-						"value": "nairobi"
-					},
-					{
-						"label": "ui_city_tehran",
-						"value": "tehran"
-					},
-					{
-						"label": "ui_city_samara",
-						"value": "samara"
-					},
-					{
-						"label": "ui_city_dubai",
-						"value": "dubai"
-					},
-					{
-						"label": "ui_city_kabul",
-						"value": "kabul"
-					},
-					{
-						"label": "ui_city_yekaterinburg",
-						"value": "yekaterinburg"
-					},
-					{
-						"label": "ui_city_karachi",
-						"value": "karachi"
-					},
-					{
-						"label": "ui_city_kolkata",
-						"value": "kolkata"
-					},
-					{
-						"label": "ui_city_kathmandu",
-						"value": "kathmandu"
-					},
-					{
-						"label": "ui_city_omsk",
-						"value": "omsk"
-					},
-					{
-						"label": "ui_city_dhaka",
-						"value": "dhaka"
-					},
-					{
-						"label": "ui_city_yangon",
-						"value": "yangon"
-					},
-					{
-						"label": "ui_city_novosibirsk",
-						"value": "novosibirsk"
-					},
-					{
-						"label": "ui_city_bangkok",
-						"value": "bangkok"
-					},
-					{
-						"label": "ui_city_ho_chi_minh",
-						"value": "ho_chi_minh"
-					},
-					{
-						"label": "ui_city_jakarta",
-						"value": "jakarta"
-					},
-					{
-						"label": "ui_city_irkutsk",
-						"value": "irkutsk"
-					},
-					{
-						"label": "ui_city_shanghai",
-						"value": "shanghai"
-					},
-					{
-						"label": "ui_city_taipei",
-						"value": "taipei"
-					},
-					{
-						"label": "ui_city_hong_kong",
-						"value": "hong_kong"
-					},
-					{
-						"label": "ui_city_manila",
-						"value": "manila"
-					},
-					{
-						"label": "ui_city_singapore",
-						"value": "singapore"
-					},
-					{
-						"label": "ui_city_makassar",
-						"value": "makassar"
-					},
-					{
-						"label": "ui_city_perth",
-						"value": "perth"
-					},
-					{
-						"label": "ui_city_eucla",
-						"value": "eucla"
-					},
-					{
-						"label": "ui_city_yakutsk",
-						"value": "yakutsk"
-					},
-					{
-						"label": "ui_city_seoul",
-						"value": "seoul"
-					},
-					{
-						"label": "ui_city_tokyo",
-						"value": "tokyo"
-					},
-					{
-						"label": "ui_city_jayapura",
-						"value": "jayapura"
-					},
-					{
-						"label": "ui_city_darwin",
-						"value": "darwin"
-					},
-					{
-						"label": "ui_city_adelaide",
-						"value": "adelaide"
-					},
-					{
-						"label": "ui_city_vladivostok",
-						"value": "vladivostok"
-					},
-					{
-						"label": "ui_city_guam",
-						"value": "guam"
-					},
-					{
-						"label": "ui_city_brisbane",
-						"value": "brisbane"
-					},
-					{
-						"label": "ui_city_sydney",
-						"value": "sydney"
-					},
-					{
-						"label": "ui_city_lord_howe",
-						"value": "lord_howe"
-					},
-					{
-						"label": "ui_city_magadan",
-						"value": "magadan"
-					},
-					{
-						"label": "ui_city_kamchatka",
-						"value": "kamchatka"
-					},
-					{
-						"label": "ui_city_auckland",
-						"value": "auckland"
-					},
-					{
-						"label": "ui_city_chatham",
-						"value": "chatham"
-					}
-				],
-				"order": 104,
-				"text": "ui_city_slot_1",
-				"type": "combo",
-				"value": "los_angeles"
-			},
-			"cityslot2": {
 				"index": 5,
 				"options": [
 					{
@@ -2335,11 +1933,11 @@
 					}
 				],
 				"order": 105,
-				"text": "ui_city_slot_2",
+				"text": "ui_city_slot_1",
 				"type": "combo",
-				"value": "new_york"
+				"value": "los_angeles"
 			},
-			"cityslot3": {
+			"cityslot2": {
 				"index": 6,
 				"options": [
 					{
@@ -2748,11 +2346,11 @@
 					}
 				],
 				"order": 106,
-				"text": "ui_city_slot_3",
+				"text": "ui_city_slot_2",
 				"type": "combo",
-				"value": "london"
+				"value": "new_york"
 			},
-			"cityslot4": {
+			"cityslot3": {
 				"index": 7,
 				"options": [
 					{
@@ -3161,11 +2759,11 @@
 					}
 				],
 				"order": 107,
-				"text": "ui_city_slot_4",
+				"text": "ui_city_slot_3",
 				"type": "combo",
-				"value": "shanghai"
+				"value": "london"
 			},
-			"cityslot5": {
+			"cityslot4": {
 				"index": 8,
 				"options": [
 					{
@@ -3574,11 +3172,11 @@
 					}
 				],
 				"order": 108,
-				"text": "ui_city_slot_5",
+				"text": "ui_city_slot_4",
 				"type": "combo",
-				"value": "tokyo"
+				"value": "shanghai"
 			},
-			"cityslot6": {
+			"cityslot5": {
 				"index": 9,
 				"options": [
 					{
@@ -3987,40 +3585,456 @@
 					}
 				],
 				"order": 109,
+				"text": "ui_city_slot_5",
+				"type": "combo",
+				"value": "tokyo"
+			},
+			"cityslot6": {
+				"index": 10,
+				"options": [
+					{
+						"label": "ui_city_empty",
+						"value": "empty"
+					},
+					{
+						"label": "ui_city_honolulu",
+						"value": "honolulu"
+					},
+					{
+						"label": "ui_city_adak",
+						"value": "adak"
+					},
+					{
+						"label": "ui_city_anchorage",
+						"value": "anchorage"
+					},
+					{
+						"label": "ui_city_los_angeles",
+						"value": "los_angeles"
+					},
+					{
+						"label": "ui_city_tijuana",
+						"value": "tijuana"
+					},
+					{
+						"label": "ui_city_vancouver",
+						"value": "vancouver"
+					},
+					{
+						"label": "ui_city_phoenix",
+						"value": "phoenix"
+					},
+					{
+						"label": "ui_city_hermosillo",
+						"value": "hermosillo"
+					},
+					{
+						"label": "ui_city_denver",
+						"value": "denver"
+					},
+					{
+						"label": "ui_city_edmonton",
+						"value": "edmonton"
+					},
+					{
+						"label": "ui_city_mexico_city",
+						"value": "mexico_city"
+					},
+					{
+						"label": "ui_city_winnipeg",
+						"value": "winnipeg"
+					},
+					{
+						"label": "ui_city_chicago",
+						"value": "chicago"
+					},
+					{
+						"label": "ui_city_matamoros",
+						"value": "matamoros"
+					},
+					{
+						"label": "ui_city_easter",
+						"value": "easter"
+					},
+					{
+						"label": "ui_city_cancun",
+						"value": "cancun"
+					},
+					{
+						"label": "ui_city_bogota",
+						"value": "bogota"
+					},
+					{
+						"label": "ui_city_rio_branco",
+						"value": "rio_branco"
+					},
+					{
+						"label": "ui_city_lima",
+						"value": "lima"
+					},
+					{
+						"label": "ui_city_toronto",
+						"value": "toronto"
+					},
+					{
+						"label": "ui_city_new_york",
+						"value": "new_york"
+					},
+					{
+						"label": "ui_city_havana",
+						"value": "havana"
+					},
+					{
+						"label": "ui_city_caracas",
+						"value": "caracas"
+					},
+					{
+						"label": "ui_city_manaus",
+						"value": "manaus"
+					},
+					{
+						"label": "ui_city_la_paz",
+						"value": "la_paz"
+					},
+					{
+						"label": "ui_city_halifax",
+						"value": "halifax"
+					},
+					{
+						"label": "ui_city_santiago",
+						"value": "santiago"
+					},
+					{
+						"label": "ui_city_st_johns",
+						"value": "st_johns"
+					},
+					{
+						"label": "ui_city_cayenne",
+						"value": "cayenne"
+					},
+					{
+						"label": "ui_city_sao_paulo",
+						"value": "sao_paulo"
+					},
+					{
+						"label": "ui_city_asuncion",
+						"value": "asuncion"
+					},
+					{
+						"label": "ui_city_buenos_aires",
+						"value": "buenos_aires"
+					},
+					{
+						"label": "ui_city_punta_arenas",
+						"value": "punta_arenas"
+					},
+					{
+						"label": "ui_city_noronha",
+						"value": "noronha"
+					},
+					{
+						"label": "ui_city_azores",
+						"value": "azores"
+					},
+					{
+						"label": "ui_city_reykjavik",
+						"value": "reykjavik"
+					},
+					{
+						"label": "ui_city_casablanca",
+						"value": "casablanca"
+					},
+					{
+						"label": "ui_city_abidjan",
+						"value": "abidjan"
+					},
+					{
+						"label": "ui_city_london",
+						"value": "london"
+					},
+					{
+						"label": "ui_city_lisbon",
+						"value": "lisbon"
+					},
+					{
+						"label": "ui_city_algiers",
+						"value": "algiers"
+					},
+					{
+						"label": "ui_city_lagos",
+						"value": "lagos"
+					},
+					{
+						"label": "ui_city_berlin",
+						"value": "berlin"
+					},
+					{
+						"label": "ui_city_warsaw",
+						"value": "warsaw"
+					},
+					{
+						"label": "ui_city_paris",
+						"value": "paris"
+					},
+					{
+						"label": "ui_city_belgrade",
+						"value": "belgrade"
+					},
+					{
+						"label": "ui_city_rome",
+						"value": "rome"
+					},
+					{
+						"label": "ui_city_madrid",
+						"value": "madrid"
+					},
+					{
+						"label": "ui_city_kaliningrad",
+						"value": "kaliningrad"
+					},
+					{
+						"label": "ui_city_johannesburg",
+						"value": "johannesburg"
+					},
+					{
+						"label": "ui_city_helsinki",
+						"value": "helsinki"
+					},
+					{
+						"label": "ui_city_kyiv",
+						"value": "kyiv"
+					},
+					{
+						"label": "ui_city_bucharest",
+						"value": "bucharest"
+					},
+					{
+						"label": "ui_city_athens",
+						"value": "athens"
+					},
+					{
+						"label": "ui_city_beirut",
+						"value": "beirut"
+					},
+					{
+						"label": "ui_city_jerusalem",
+						"value": "jerusalem"
+					},
+					{
+						"label": "ui_city_cairo",
+						"value": "cairo"
+					},
+					{
+						"label": "ui_city_moscow",
+						"value": "moscow"
+					},
+					{
+						"label": "ui_city_istanbul",
+						"value": "istanbul"
+					},
+					{
+						"label": "ui_city_riyadh",
+						"value": "riyadh"
+					},
+					{
+						"label": "ui_city_nairobi",
+						"value": "nairobi"
+					},
+					{
+						"label": "ui_city_tehran",
+						"value": "tehran"
+					},
+					{
+						"label": "ui_city_samara",
+						"value": "samara"
+					},
+					{
+						"label": "ui_city_dubai",
+						"value": "dubai"
+					},
+					{
+						"label": "ui_city_kabul",
+						"value": "kabul"
+					},
+					{
+						"label": "ui_city_yekaterinburg",
+						"value": "yekaterinburg"
+					},
+					{
+						"label": "ui_city_karachi",
+						"value": "karachi"
+					},
+					{
+						"label": "ui_city_kolkata",
+						"value": "kolkata"
+					},
+					{
+						"label": "ui_city_kathmandu",
+						"value": "kathmandu"
+					},
+					{
+						"label": "ui_city_omsk",
+						"value": "omsk"
+					},
+					{
+						"label": "ui_city_dhaka",
+						"value": "dhaka"
+					},
+					{
+						"label": "ui_city_yangon",
+						"value": "yangon"
+					},
+					{
+						"label": "ui_city_novosibirsk",
+						"value": "novosibirsk"
+					},
+					{
+						"label": "ui_city_bangkok",
+						"value": "bangkok"
+					},
+					{
+						"label": "ui_city_ho_chi_minh",
+						"value": "ho_chi_minh"
+					},
+					{
+						"label": "ui_city_jakarta",
+						"value": "jakarta"
+					},
+					{
+						"label": "ui_city_irkutsk",
+						"value": "irkutsk"
+					},
+					{
+						"label": "ui_city_shanghai",
+						"value": "shanghai"
+					},
+					{
+						"label": "ui_city_taipei",
+						"value": "taipei"
+					},
+					{
+						"label": "ui_city_hong_kong",
+						"value": "hong_kong"
+					},
+					{
+						"label": "ui_city_manila",
+						"value": "manila"
+					},
+					{
+						"label": "ui_city_singapore",
+						"value": "singapore"
+					},
+					{
+						"label": "ui_city_makassar",
+						"value": "makassar"
+					},
+					{
+						"label": "ui_city_perth",
+						"value": "perth"
+					},
+					{
+						"label": "ui_city_eucla",
+						"value": "eucla"
+					},
+					{
+						"label": "ui_city_yakutsk",
+						"value": "yakutsk"
+					},
+					{
+						"label": "ui_city_seoul",
+						"value": "seoul"
+					},
+					{
+						"label": "ui_city_tokyo",
+						"value": "tokyo"
+					},
+					{
+						"label": "ui_city_jayapura",
+						"value": "jayapura"
+					},
+					{
+						"label": "ui_city_darwin",
+						"value": "darwin"
+					},
+					{
+						"label": "ui_city_adelaide",
+						"value": "adelaide"
+					},
+					{
+						"label": "ui_city_vladivostok",
+						"value": "vladivostok"
+					},
+					{
+						"label": "ui_city_guam",
+						"value": "guam"
+					},
+					{
+						"label": "ui_city_brisbane",
+						"value": "brisbane"
+					},
+					{
+						"label": "ui_city_sydney",
+						"value": "sydney"
+					},
+					{
+						"label": "ui_city_lord_howe",
+						"value": "lord_howe"
+					},
+					{
+						"label": "ui_city_magadan",
+						"value": "magadan"
+					},
+					{
+						"label": "ui_city_kamchatka",
+						"value": "kamchatka"
+					},
+					{
+						"label": "ui_city_auckland",
+						"value": "auckland"
+					},
+					{
+						"label": "ui_city_chatham",
+						"value": "chatham"
+					}
+				],
+				"order": 110,
 				"text": "ui_city_slot_6",
 				"type": "combo",
 				"value": "sydney"
 			},
 			"currentcitycoords": {
-				"index": 3,
-				"order": 103,
+				"condition": "showcurrentcity.value",
+				"index": 4,
+				"order": 104,
 				"text": "ui_current_city_coords",
 				"type": "textinput",
 				"value": ""
 			},
 			"currentcityname": {
-				"index": 2,
-				"order": 102,
+				"condition": "showcurrentcity.value",
+				"index": 3,
+				"order": 103,
 				"text": "ui_current_city_name",
 				"type": "textinput",
 				"value": ""
 			},
 			"currentcitytimezone": {
-				"index": 1,
-				"order": 101,
+				"condition": "showcurrentcity.value",
+				"index": 2,
+				"order": 102,
 				"text": "ui_current_city_timezone",
 				"type": "textinput",
 				"value": ""
 			},
 			"customcities": {
-				"index": 10,
-				"order": 110,
+				"index": 11,
+				"order": 111,
 				"text": "ui_custom_cities",
 				"type": "textinput",
 				"value": ""
 			},
 			"hourformat": {
-				"index": 13,
+				"index": 14,
 				"options": [
 					{
 						"label": "ui_hour_24",
@@ -4031,13 +4045,13 @@
 						"value": "12"
 					}
 				],
-				"order": 113,
+				"order": 114,
 				"text": "ui_hour_format",
 				"type": "combo",
 				"value": "24"
 			},
 			"labelsize": {
-				"index": 11,
+				"index": 12,
 				"options": [
 					{
 						"label": "ui_label_size_small",
@@ -4052,7 +4066,7 @@
 						"value": "large"
 					}
 				],
-				"order": 111,
+				"order": 112,
 				"text": "ui_label_size",
 				"type": "combo",
 				"value": "medium"
@@ -4107,7 +4121,7 @@
 				"value": "en"
 			},
 			"maplayout": {
-				"index": 12,
+				"index": 13,
 				"options": [
 					{
 						"label": "ui_layout_atlantic",
@@ -4118,7 +4132,7 @@
 						"value": "pacific"
 					}
 				],
-				"order": 112,
+				"order": 113,
 				"text": "ui_map_layout",
 				"type": "combo",
 				"value": "atlantic"
@@ -4129,25 +4143,33 @@
 				"type": "color",
 				"value": "0 0 0"
 			},
+			"showcurrentcity": {
+				"index": 1,
+				"order": 101,
+				"text": "ui_show_current_city",
+				"type": "bool",
+				"value": true
+			},
 			"showseconds": {
-				"index": 14,
-				"order": 114,
+				"index": 15,
+				"order": 115,
 				"text": "ui_show_seconds",
 				"type": "bool",
 				"value": true
 			},
 			"showterminator": {
-				"index": 15,
-				"order": 115,
+				"index": 16,
+				"order": 116,
 				"text": "ui_show_terminator",
 				"type": "bool",
 				"value": true
 			},
 			"terminatorpixelsize": {
-				"index": 16,
+				"condition": "showterminator.value",
+				"index": 17,
 				"max": 8,
 				"min": 0,
-				"order": 116,
+				"order": 117,
 				"step": 1,
 				"text": "ui_terminator_pixel_size",
 				"type": "slider",
