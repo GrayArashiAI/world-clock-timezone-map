@@ -22,7 +22,7 @@ test("workshop VDF updates only the content of the existing item", () => {
     "{",
     "\t\"appid\"\t\t\"431960\"",
     "\t\"publishedfileid\"\t\t\"3747734053\"",
-    "\t\"contentfolder\"\t\t\"D:\\\\Github\\\\world_clock_timezone_map\"",
+    "\t\"contentfolder\"\t\t\"D:\\Github\\world_clock_timezone_map\"",
     "\t\"changenote\"\t\t\"[b]新增[/b] 显示我的城市\nShow my city toggle\"",
     "}",
     ""
