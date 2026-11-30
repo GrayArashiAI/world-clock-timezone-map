@@ -3,13 +3,14 @@ export const WALLPAPER_ENGINE_APP_ID = "431960";
 
 // steamcmd の workshop_build_item は VDF に書いた項目だけを更新します。
 // タイトル、説明文、タグ、プレビュー画像、公開範囲は工坊ページ側の値を保つため書きません。
+// steamcmd はこの VDF をエスケープなしで読みます。\" も \\ も解釈されず、値は次の " で終わるため、
+// 円記号はそのまま書き、" を含む値は受け付けません。説明文に JSON の例を含むため、説明文はここから更新できません。
 function quoteVdf(value, label) {
   const text = String(value);
   if (text.includes("\"")) {
     throw new Error(`${label} must not contain double quotes`);
   }
-  // steamcmd がエスケープを解釈しても、しなくても同じパスになるよう円記号は二重にします。
-  return `"${text.replace(/\\/g, "\\\\")}"`;
+  return `"${text}"`;
 }
 
 export function buildWorkshopVdf({ appId = WALLPAPER_ENGINE_APP_ID, publishedFileId, contentFolder, changeNote }) {

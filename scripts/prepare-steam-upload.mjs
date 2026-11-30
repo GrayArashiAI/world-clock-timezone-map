@@ -1,15 +1,14 @@
 // Wallpaper Engine を使わずに steamcmd で工坊の既存アイテムを更新するための準備。
-// 公開用フォルダーを作り直し、steamcmd に渡す VDF を dist/ に書き出します。
+// publish/content を作り直し、steamcmd に渡す VDF を publish/workshop.vdf に書き出します。
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { syncPublish } from "./sync-publish-lib.mjs";
+import { publishLayout, syncPublish } from "./sync-publish-lib.mjs";
 import { buildWorkshopVdf, parseChangeNoteArguments } from "./steam-workshop-lib.mjs";
 
 const developmentRoot = dirname(dirname(fileURLToPath(import.meta.url)));
-const publishRoot = resolve(developmentRoot, "..", "world_clock_timezone_map");
-const vdfPath = join(developmentRoot, "dist", "steam-workshop.vdf");
+const { contentRoot: publishRoot, vdfPath } = publishLayout(developmentRoot);
 
 const changeNote = parseChangeNoteArguments(
   process.argv.slice(2),

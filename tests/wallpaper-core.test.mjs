@@ -668,6 +668,17 @@ test("zoned time offsets come from the generated table, not the runtime tzdb", (
     formatZonedTime(new Date("2026-12-01T12:00:00Z"), "America/Edmonton", true, false, "en-US"),
     "6:00"
   );
+  // 2026d〜2026f の変更。2026c までの表だと冬に1時間遅れて表示されます。
+  const winterPairs = [
+    ["America/Winnipeg", "2026-12-01T12:00:00Z", "7:00"],
+    ["America/Inuvik", "2026-12-01T12:00:00Z", "6:00"],
+    // キューバは2026-11-01の戻しを取りやめ、2027-11-07まで-04を続けます。
+    ["America/Havana", "2026-12-01T12:00:00Z", "8:00"],
+    ["America/Havana", "2027-12-01T12:00:00Z", "7:00"]
+  ];
+  for (const [timeZone, instant, expected] of winterPairs) {
+    assert.equal(formatZonedTime(new Date(instant), timeZone, true, false, "en-US"), expected, `${timeZone} ${instant}`);
+  }
   // 30分刻みで切り替わる地域も分単位で保持できていることの確認です。
   assert.equal(
     formatZonedTime(new Date("2026-10-04T00:00:00Z"), "Australia/Lord_Howe", true, false, "en-US"),
@@ -681,6 +692,19 @@ test("zoned time offsets come from the generated table, not the runtime tzdb", (
   );
   // 生成データに無い名前は従来どおり実行環境に任せ、例外にしません。
   assert.equal(formatZonedTime(noon, "Etc/GMT+5", true, false, "en-US"), "19:00");
+});
+
+test("POSIX-style zones stay usable for custom cities after becoming separate zones", () => {
+  // 2026d で Link から Zone に戻った名前。目録から消えると自定義都市が黙って捨てられます。
+  for (const timeZone of ["PST8PDT", "pst8pdt", "EST5EDT", "CST6CDT", "MST7MDT"]) {
+    const parsed = parseCustomCities(JSON.stringify({ timeZone }));
+    assert.deepEqual(parsed.errors, [], timeZone);
+    assert.equal(parsed.cities.length, 1, timeZone);
+  }
+  const winter = new Date("2026-12-01T12:00:00Z");
+  assert.equal(formatZonedTime(winter, "PST8PDT", true, false, "en-US"), "4:00");
+  assert.equal(formatZonedTime(winter, "pst8pdt", true, false, "en-US"), "4:00");
+  assert.deepEqual(resolveCurrentCity({ timeZone: "PST8PDT", localTimeZone: "Asia/Tokyo" }).errors, []);
 });
 
 test("the offset table covers a bounded window and falls back outside it", () => {

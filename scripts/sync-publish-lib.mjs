@@ -21,6 +21,20 @@ import {
 } from "node:path";
 import { mergeWorkshopMetadata } from "./publish-metadata-lib.mjs";
 
+// 発行物はリポジトリ直下の publish/ にまとめ、.gitignore で追跡から外します。
+// content/ が steamcmd でそのまま上がる中身、workshop.vdf はその外に置く設定です。
+export const PUBLISH_OUTPUT_DIRECTORY = "publish";
+
+export function publishLayout(developmentRoot) {
+  // VDF の contentfolder にそのまま書くため、相対パスで呼ばれても絶対パスにします。
+  const outputRoot = resolve(developmentRoot, PUBLISH_OUTPUT_DIRECTORY);
+  return {
+    outputRoot,
+    contentRoot: join(outputRoot, "content"),
+    vdfPath: join(outputRoot, "workshop.vdf")
+  };
+}
+
 export const PUBLISH_REQUIRED_FILES = Object.freeze([
   "index.html",
   "project.json",
@@ -308,11 +322,17 @@ export async function syncPublish({
   if (comparedSourceRoot === comparedPublishRoot) {
     throw new Error("Development and publish directories must be different");
   }
-  if (
-    containsPath(comparedSourceRoot, comparedPublishRoot)
-    || containsPath(comparedPublishRoot, comparedSourceRoot)
-  ) {
+  if (containsPath(comparedPublishRoot, comparedSourceRoot)) {
     throw new Error("Development and publish directories must not overlap");
+  }
+  // 置き換えでは発行先の中身を丸ごと退避して消すため、リポジトリ内なら publish/ の下に限ります。
+  if (containsPath(comparedSourceRoot, comparedPublishRoot)) {
+    const segments = relative(comparedSourceRoot, comparedPublishRoot).split(sep);
+    if (segments.length < 2 || segments[0] !== PUBLISH_OUTPUT_DIRECTORY) {
+      throw new Error(
+        `Development and publish directories must not overlap outside ${PUBLISH_OUTPUT_DIRECTORY}/`
+      );
+    }
   }
 
   const sourceProjectResult = await readProject(

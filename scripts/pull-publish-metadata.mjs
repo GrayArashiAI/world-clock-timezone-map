@@ -1,13 +1,14 @@
 import { readFile, writeFile } from "node:fs/promises";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   WORKSHOP_METADATA_FIELDS,
   mergeWorkshopMetadata
 } from "./publish-metadata-lib.mjs";
+import { publishLayout } from "./sync-publish-lib.mjs";
 
 const developmentRoot = dirname(dirname(fileURLToPath(import.meta.url)));
-const publishRoot = resolve(developmentRoot, "..", "world_clock_timezone_map");
+const publishRoot = publishLayout(developmentRoot).contentRoot;
 const developmentProjectPath = join(developmentRoot, "project.json");
 const publishProjectPath = join(publishRoot, "project.json");
 

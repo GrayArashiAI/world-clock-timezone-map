@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import curatedCityIds from "../data/curated-cities.mjs";
 import {
+  BACKWARD_ZONE_LOCATIONS,
   assertRuntimeTzdb,
   buildCityRecords,
   buildLocalizedCityRecords,
@@ -92,9 +93,10 @@ test("curated cities are valid, distinct by rule, and retain representative offs
   assert.deepEqual(validateCuratedCityList(curatedCityIds), []);
   assert.deepEqual(
     {
-      // 恒久時制へ移行した3都市。実行時ICUのtzdbが古いと夏時間付きのラベルになって失敗します。
+      // 恒久時制へ移行した都市。実行時ICUのtzdbが古いと夏時間付きのラベルになって失敗します。
       vancouver: [byId.vancouver.country, byId.vancouver.timeZone, byId.vancouver.offsetLabel],
       edmonton: [byId.edmonton.country, byId.edmonton.timeZone, byId.edmonton.offsetLabel],
+      winnipeg: [byId.winnipeg.country, byId.winnipeg.timeZone, byId.winnipeg.offsetLabel],
       casablanca: [byId.casablanca.country, byId.casablanca.offsetLabel],
       eucla: byId.eucla.offsetLabel,
       chatham: byId.chatham.offsetLabel,
@@ -104,6 +106,7 @@ test("curated cities are valid, distinct by rule, and retain representative offs
     {
       vancouver: ["CA", "America/Vancouver", "-7"],
       edmonton: ["CA", "America/Edmonton", "-6"],
+      winnipeg: ["CA", "America/Winnipeg", "-5"],
       casablanca: ["MA", "+0"],
       eucla: "+8:45",
       chatham: "+12:45/+13:45",
@@ -135,6 +138,26 @@ test("combined timezone catalog resolves aliases and fixed-offset zones", () => 
   for (const record of zones) {
     assert.equal(Number.isFinite(record.lat) && Number.isFinite(record.lon), true, record.timeZone);
   }
+});
+
+test("POSIX-style compatibility zones keep their former link locations", () => {
+  const byZone = new Map(zones.map((record) => [record.timeZone, record]));
+
+  // 2026d で Link から Zone に戻った名前。消えると自定義都市や現在地の指定が無言で落ちます。
+  for (const [timeZone, location] of Object.entries(BACKWARD_ZONE_LOCATIONS)) {
+    const record = byZone.get(timeZone);
+    const source = byZone.get(location);
+    assert.notEqual(record, undefined, timeZone);
+    assert.deepEqual(
+      [record.canonicalTimeZone, record.lat, record.lon],
+      [source.canonicalTimeZone, source.lat, source.lon],
+      timeZone
+    );
+  }
+  assert.throws(
+    () => buildZoneCoordinateRecords(zone1970Text, zoneText, `${backwardText}\nZone\tAKST9AKDT\t-9:00\tUS\tAK%sT\n`),
+    /AKST9AKDT/
+  );
 });
 
 test("localized timezone catalog is complete and preserves renamed alias locations", () => {

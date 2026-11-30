@@ -16,7 +16,9 @@ const cityPresetSource = readFileSync(new URL("../src/city-presets.js", import.m
 const mainSource = readFileSync(new URL("../src/main.js", import.meta.url), "utf8");
 const properties = project.general.properties;
 const workshopUrl = "https://steamcommunity.com/sharedfiles/filedetails/?id=3747734053";
-const ianaUrl = "https://data.iana.org/time-zones/tzdb-2026c/zone.tab";
+// 文書に書く IANA の版は生成データの版に合わせます。tzdb を上げたら README と工坊説明も直す前提です。
+const ianaVersion = readFileSync(new URL("../data/iana/version.txt", import.meta.url), "utf8").trim();
+const ianaUrl = `https://data.iana.org/time-zones/tzdb-${ianaVersion}/zone.tab`;
 const readmeUrls = [
   new URL("../README.md", import.meta.url),
   ...["zh-Hant", "en", "ja", "ko", "es", "ru", "pt", "de", "fr"].map(
@@ -224,4 +226,26 @@ test("localized documentation stays aligned with published links", () => {
     const content = readFileSync(url, "utf8");
     assert.match(content, new RegExp(ianaUrl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   }
+});
+
+test("documented tzdb versions follow the generated data", () => {
+  const tzdbVersionPattern = /(?<![\w-])20\d{2}[a-z](?![a-z])/g;
+  const documents = [
+    ...readmeUrls.map((url) => [url.pathname, readFileSync(url, "utf8")]),
+    ...workshopDescriptionUrls.map((url) => [url.pathname, readFileSync(url, "utf8")]),
+    ["project.json description", project.description]
+  ];
+
+  // 版の書き忘れ(以前 project.json だけ 2026b のまま残った)を見逃さないよう、本文中の版をすべて照合します。
+  for (const [name, content] of documents) {
+    const versions = content.match(tzdbVersionPattern) || [];
+    assert.equal(versions.length > 0, true, name);
+    assert.deepEqual([...new Set(versions)], [ianaVersion], name);
+  }
+  // project.json の説明は日本語の工坊説明の写しです。
+  const normalize = (text) => text.replace(/\r\n/g, "\n").trim();
+  assert.equal(
+    normalize(project.description),
+    normalize(readFileSync(new URL("../docs/workshop/description.ja.txt", import.meta.url), "utf8"))
+  );
 });

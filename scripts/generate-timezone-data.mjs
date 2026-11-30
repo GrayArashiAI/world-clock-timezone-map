@@ -17,7 +17,7 @@ import {
 } from "./timezone-generator-lib.mjs";
 
 // tzdbの将来規則は現行規則が続く前提の推定で、遠い年ほど当たりません。
-// ここを過ぎたら実行環境のtzdbに戻しますが、その頃のCEFは2026cより新しいはずで、劣化にはなりません。
+// ここを過ぎたら実行環境のtzdbに戻しますが、その頃のCEFは生成に使った版より新しいはずで、劣化にはなりません。
 const OFFSET_RULE_YEARS = 10;
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));

@@ -8,7 +8,7 @@ Wallpaper Engine側のtzdbの版には左右されません(表の期間外だ�
 `data/iana/`がオフセットの正本で、こちらはその版に合わせた読み取り用のコンパイル済みデータです。
 
 - 取得元: <https://github.com/unicode-org/icu-data/tree/main/tzdata/icunew>
-- 版: tzdata `2026c` / ICUデータ形式`44` / リトルエンディアン(`le`)
+- 版: tzdata `2026f` / ICUデータ形式`44` / リトルエンディアン(`le`)
 - ライセンス: Unicode License v3。全文は[`data/cldr/LICENSE`](../cldr/LICENSE)にあります。
 
 ## 更新手順
@@ -27,3 +27,15 @@ Wallpaper Engine側のtzdbの版には左右されません(表の期間外だ�
 
 ICU側の版がIANAより古い場合でも、採用都市のオフセットに差が出ないなら
 そのまま使えます。差が出ないことは生成結果の差分で確認してください。
+
+## 過去の版上げで詰まった点
+
+- `backward`の`Zone`行: 2026dで`EST5EDT`などがLinkから独立したZoneに戻り、
+  `zone.tab`にも載らないため座標が取れなくなりました。`timezone-generator-lib.mjs`の
+  `BACKWARD_ZONE_LOCATIONS`で旧Link先の都市から座標を借りています。新しいZoneが増えると
+  生成が止まるので、対応先をここに足してください。
+- 同国重複の検出: 恒久時制への移行で同じ国の都市が同じ規則になると、
+  `findDuplicateCountryRules`が生成を止めます(2026cでwhitehorseとreginaを削除)。
+  プリセットIDを消すと選んでいたユーザーの枠は黙って空になるので、残す都市は慎重に選びます。
+- 北米の恒久時制は11月1日の切り替えとして暫定的に表現されるため、
+  オフセットのラベルは版の翌年を基準に計算しています。
