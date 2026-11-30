@@ -3,7 +3,8 @@
 Node内蔵ICUのtzdbは更新が遅れるため、生成時だけこのディレクトリのデータでICUを上書きします。
 `scripts/with-tzdata.mjs`が`ICU_TIMEZONE_FILES_DIR`にこのディレクトリを指定して子プロセスを起動します。
 
-壁紙の実行時には使いません。Wallpaper Engineの表示時刻はWallpaper Engine側のtzdbで決まります。
+壁紙の実行時には使いません。表示時刻のオフセットは生成済みの`src/timezone-offsets.js`から引くため、
+Wallpaper Engine側のtzdbの版には左右されません(表の期間外だけ実行環境のtzdbに戻ります)。
 `data/iana/`がオフセットの正本で、こちらはその版に合わせた読み取り用のコンパイル済みデータです。
 
 - 取得元: <https://github.com/unicode-org/icu-data/tree/main/tzdata/icunew>
