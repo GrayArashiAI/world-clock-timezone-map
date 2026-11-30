@@ -14,7 +14,7 @@ import {
   writeFile
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { dirname, join, relative, sep } from "node:path";
+import { dirname, isAbsolute, join, relative, sep } from "node:path";
 import {
   publishLayout,
   resolvePublishFiles,
@@ -265,7 +265,9 @@ test("syncPublish writes the repository publish layout without touching sources"
   const sourceRoot = join(root, "source");
   await createSource(sourceRoot);
   const layout = publishLayout(sourceRoot);
-  await mkdir(layout.outputRoot, { recursive: true });
+  // 前回の発行物を残しておき、初回の rename ではなく退避と置き換えの経路を通します。
+  await mkdir(join(layout.contentRoot, "src"), { recursive: true });
+  await writeFile(join(layout.contentRoot, "src", "stale.js"), "stale\n");
   await writeFile(layout.vdfPath, "previous vdf\n");
 
   const result = await syncPublish({ sourceRoot, publishRoot: layout.contentRoot });
@@ -277,6 +279,8 @@ test("syncPublish writes the repository publish layout without touching sources"
   assert.deepEqual(await listRelativeFiles(layout.contentRoot), [...expectedFiles].sort());
   // 退避用の一時フォルダーが残らず、隣の VDF も消えないこと。
   assert.deepEqual((await readdir(layout.outputRoot)).sort(), ["content", "workshop.vdf"]);
+  assert.equal(await readFile(layout.vdfPath, "utf8"), "previous vdf\n");
+  assert.equal(isAbsolute(publishLayout("relative-root").contentRoot), true);
   assert.equal(await readFile(join(sourceRoot, "src", "main.js"), "utf8"), "development:src/main.js\n");
 });
 

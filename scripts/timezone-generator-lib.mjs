@@ -30,7 +30,7 @@ function parseBackwardZones(text) {
   return String(text || "")
     .split(/\r?\n/)
     .map((line) => line.replace(/#.*$/, "").trim())
-    .filter((line) => line.startsWith("Zone"))
+    .filter((line) => /^Zone\s/.test(line))
     .map((line) => line.split(/\s+/)[1] || "")
     .filter(Boolean);
 }
@@ -39,7 +39,7 @@ function parseBackwardLinks(text) {
   return String(text || "")
     .split(/\r?\n/)
     .map((line) => line.replace(/#.*$/, "").trim())
-    .filter((line) => line.startsWith("Link"))
+    .filter((line) => /^Link\s/.test(line))
     .map((line) => {
       const [, target = "", alias = ""] = line.split(/\s+/);
       return { target, alias };

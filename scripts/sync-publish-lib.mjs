@@ -26,7 +26,8 @@ import { mergeWorkshopMetadata } from "./publish-metadata-lib.mjs";
 export const PUBLISH_OUTPUT_DIRECTORY = "publish";
 
 export function publishLayout(developmentRoot) {
-  const outputRoot = join(developmentRoot, PUBLISH_OUTPUT_DIRECTORY);
+  // VDF の contentfolder にそのまま書くため、相対パスで呼ばれても絶対パスにします。
+  const outputRoot = resolve(developmentRoot, PUBLISH_OUTPUT_DIRECTORY);
   return {
     outputRoot,
     contentRoot: join(outputRoot, "content"),

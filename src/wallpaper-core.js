@@ -1119,12 +1119,13 @@
 
     let index = ZONE_OFFSET_BY_ZONE.get(timeZone);
     if (index === undefined) {
-      // 索引は別名も含みますが、それでも引けない時は生成データ側の正規名で引き直します。
+      // 大文字小文字違いなどで引けない時は、目録の項目自身の名前を先に引きます。
+      // PST8PDT などは座標だけ旧 Link 先から借りており、正規名で引くと別の時区の規則になり得ます。
       const entry = findTimeZoneCatalogEntry(timeZone);
       if (entry) {
-        index = ZONE_OFFSET_BY_ZONE.get(entry.canonicalTimeZone);
+        index = ZONE_OFFSET_BY_ZONE.get(entry.timeZone);
         if (index === undefined) {
-          index = ZONE_OFFSET_BY_ZONE.get(entry.timeZone);
+          index = ZONE_OFFSET_BY_ZONE.get(entry.canonicalTimeZone);
         }
       }
     }
