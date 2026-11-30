@@ -17,6 +17,24 @@ export function parseZoneTab(text) {
     .filter((row) => row.timeZone && row.coordinates);
 }
 
+// 2026d で EST5EDT などは Link から独立した Zone に戻り、zone.tab にも座標がありません。
+// 違いは 1966 年より前の時刻だけなので、座標と名前は従来の Link 先の都市から借ります。
+export const BACKWARD_ZONE_LOCATIONS = Object.freeze({
+  CST6CDT: "America/Chicago",
+  EST5EDT: "America/New_York",
+  MST7MDT: "America/Denver",
+  PST8PDT: "America/Los_Angeles"
+});
+
+function parseBackwardZones(text) {
+  return String(text || "")
+    .split(/\r?\n/)
+    .map((line) => line.replace(/#.*$/, "").trim())
+    .filter((line) => line.startsWith("Zone"))
+    .map((line) => line.split(/\s+/)[1] || "")
+    .filter(Boolean);
+}
+
 function parseBackwardLinks(text) {
   return String(text || "")
     .split(/\r?\n/)
@@ -325,6 +343,23 @@ export function buildZoneCoordinateRecords(zone1970Text, zoneText, backwardText 
         lon: 0
       });
     }
+  }
+
+  for (const timeZone of parseBackwardZones(backwardText)) {
+    if (byTimeZone.has(timeZone)) {
+      continue;
+    }
+    const location = byTimeZone.get(BACKWARD_ZONE_LOCATIONS[timeZone]);
+    if (!location) {
+      // 新しい互換 Zone が増えたら、黙って消えないよう生成を止めて対応先を決めさせます。
+      throw new Error(`IANA backward zone has no known location: ${timeZone}`);
+    }
+    byTimeZone.set(timeZone, {
+      ...location,
+      timeZone,
+      nameTimeZone: location.nameTimeZone,
+      canonicalTimeZone: location.canonicalTimeZone
+    });
   }
 
   const links = parseBackwardLinks(backwardText);

@@ -1,6 +1,6 @@
 {
 	"contentrating": "Everyone",
-	"description": "[h1]World Clock Timezone Map Wallpaper[/h1]\r\n\r\nメルカトル世界地図上に都市の現地時刻、昼夜、リアルタイムの昼夜境界線を表示する、Wallpaper Engine 向けの世界時計壁紙です。\r\n\r\n[img]https://raw.githubusercontent.com/GrayArashiAI/world-clock-timezone-map/main/assets/world-map-timezone-map-preview.gif[/img]\r\n\r\n[h2]実装機能[/h2]\r\n\r\n[list]\r\n[*]リアルタイムの世界時計と昼夜境界線\r\n[*]IANA タイムゾーンと夏時間に対応\r\n[*]現在地、プリセット、JSON カスタム都市\r\n[*]大西洋中心と太平洋中心の地図レイアウト\r\n[*]10 言語対応\r\n[/list]\r\n\r\n[h2]GitHub[/h2]\r\n\r\nこの壁紙のソースコードは GitHub で公開されています：[url=https://github.com/GrayArashiAI/world-clock-timezone-map/]GitHub[/url]\r\n\r\n[h2]使用方法[/h2]\r\n\r\nIANAの都市一覧は、手動で入力するタイムゾーンを選ぶためのものです。表示したい都市がこの一覧に載っている必要はありません。個別の IANA 項目がない場合は、同じタイムゾーンの IANA 都市を選んでください。本プロジェクトで使用している IANA のバージョンは 2026b です。\r\n\r\nIANAの都市一覧：[url=https://data.iana.org/time-zones/tzdb-2026b/zone.tab]IANAの都市一覧[/url]\r\n\r\n[h3]現在地の都市を設定[/h3]\r\n\r\n現在地の都市には 3 つの任意項目があり、すべて空欄にできます。\r\n\r\n[list]\r\n[*][b]現在地のタイムゾーン[/b]: [b]Asia/Shanghai[/b] などの IANA タイムゾーンを入力します。空欄の場合はシステムのタイムゾーンから自動取得されます。\r\n[*][b]現在地の都市名[/b]: 表示する都市名を入力します。空欄の場合はタイムゾーンから自動推定されます。\r\n[*][b]現在地の座標[/b]: [b]緯度,経度[/b] を入力します。南緯と西経には負数を使います。空欄の場合はタイムゾーンから自動推定されます。\r\n[/list]\r\n\r\nIANA には北京専用の項目がありません。北京は [b]Asia/Shanghai[/b] と同じタイムゾーンなので、北京を表示する場合は次の値を入力します。\r\n\r\n[list]\r\n[*][b]現在地のタイムゾーン[/b]: [b]Asia/Shanghai[/b]\r\n[*][b]現在地の都市名[/b]: [b]北京[/b]\r\n[*][b]現在地の座標[/b]: [b]39.9042,116.4074[/b]\r\n[/list]\r\n\r\n[h3]カスタム都市を追加[/h3]\r\n\r\n「更に追加(ワークショップ説明参照)」には 1 つ以上の都市オブジェクトを入力できます。配列の角括弧は省略できます。\r\n\r\n[h3]都市情報をすべて指定[/h3]\r\n\r\nムンバイを例に、タイムゾーン、名前、座標を指定します。\r\n\r\n[code]\r\n{\"timeZone\":\"Asia/Kolkata\",\"name\":\"ムンバイ\",\"lat\":19.076,\"lon\":72.8777}\r\n[/code]\r\n\r\n[h3]タイムゾーンのみ指定[/h3]\r\n\r\nダブリンを例に、IANA タイムゾーンだけを指定します。都市名と座標は自動的に補完されます。\r\n\r\n[code]\r\n{\"timeZone\":\"Europe/Dublin\"}\r\n[/code]\r\n\r\n[b]timeZone[/b] は必須です。[b]name[/b]、[b]lat[/b]、[b]lon[/b] は省略できます。\r\n\r\n[h3]複数の都市を追加[/h3]\r\n\r\n都市オブジェクトをカンマで区切ります。\r\n\r\n[code]\r\n{\"timeZone\": \"Pacific/Honolulu\"},\r\n{\"timeZone\": \"America/Anchorage\"},\r\n{\"timeZone\": \"America/Los_Angeles\"},\r\n{\"timeZone\": \"America/Mexico_City\"},\r\n{\"timeZone\": \"America/New_York\"},\r\n\r\n{\"timeZone\": \"Europe/London\"},\r\n{\"timeZone\": \"Europe/Paris\"},\r\n{\"timeZone\": \"Europe/Istanbul\"},\r\n{\"timeZone\": \"Europe/Moscow\"},\r\n{\"timeZone\": \"Asia/Dubai\"},\r\n{\"timeZone\":\"Asia/Kolkata\",\"name\":\"ムンバイ\",\"lat\":19.076,\"lon\":72.8777},\r\n{\"timeZone\": \"Asia/Bangkok\"},\r\n{\"timeZone\":\"Asia/Shanghai\",\"name\":\"北京\",\"lat\":39.9042,\"lon\":116.4074},\r\n\r\n{\"timeZone\": \"America/Sao_Paulo\"},\r\n{\"timeZone\": \"America/Lima\"},\r\n{\"timeZone\": \"America/Santiago\"},\r\n\r\n{\"timeZone\": \"Africa/Johannesburg\"},\r\n{\"timeZone\": \"Australia/Sydney\"},\r\n{\"timeZone\": \"Pacific/Auckland\"},\r\n[/code]\r\n",
+	"description": "[h1]World Clock Timezone Map Wallpaper[/h1]\r\n\r\nメルカトル世界地図上に都市の現地時刻、昼夜、リアルタイムの昼夜境界線を表示する、Wallpaper Engine 向けの世界時計壁紙です。\r\n\r\n[img]https://raw.githubusercontent.com/GrayArashiAI/world-clock-timezone-map/main/assets/world-map-timezone-map-preview.gif[/img]\r\n\r\n[h2]実装機能[/h2]\r\n\r\n[list]\r\n[*]リアルタイムの世界時計と昼夜境界線\r\n[*]IANA タイムゾーンと夏時間に対応\r\n[*]現在地、プリセット、JSON カスタム都市\r\n[*]大西洋中心と太平洋中心の地図レイアウト\r\n[*]10 言語対応\r\n[/list]\r\n\r\n[h2]GitHub[/h2]\r\n\r\nこの壁紙のソースコードは GitHub で公開されています：[url=https://github.com/GrayArashiAI/world-clock-timezone-map/]GitHub[/url]\r\n\r\n[h2]使用方法[/h2]\r\n\r\nIANAの都市一覧は、手動で入力するタイムゾーンを選ぶためのものです。表示したい都市がこの一覧に載っている必要はありません。個別の IANA 項目がない場合は、同じタイムゾーンの IANA 都市を選んでください。本プロジェクトで使用している IANA のバージョンは 2026f です。\r\n\r\nIANAの都市一覧：[url=https://data.iana.org/time-zones/tzdb-2026f/zone.tab]IANAの都市一覧[/url]\r\n\r\n[h3]現在地の都市を設定[/h3]\r\n\r\n現在地の都市には 3 つの任意項目があり、すべて空欄にできます。\r\n\r\n[list]\r\n[*][b]現在地のタイムゾーン[/b]: [b]Asia/Shanghai[/b] などの IANA タイムゾーンを入力します。空欄の場合はシステムのタイムゾーンから自動取得されます。\r\n[*][b]現在地の都市名[/b]: 表示する都市名を入力します。空欄の場合はタイムゾーンから自動推定されます。\r\n[*][b]現在地の座標[/b]: [b]緯度,経度[/b] を入力します。南緯と西経には負数を使います。空欄の場合はタイムゾーンから自動推定されます。\r\n[/list]\r\n\r\nIANA には北京専用の項目がありません。北京は [b]Asia/Shanghai[/b] と同じタイムゾーンなので、北京を表示する場合は次の値を入力します。\r\n\r\n[list]\r\n[*][b]現在地のタイムゾーン[/b]: [b]Asia/Shanghai[/b]\r\n[*][b]現在地の都市名[/b]: [b]北京[/b]\r\n[*][b]現在地の座標[/b]: [b]39.9042,116.4074[/b]\r\n[/list]\r\n\r\n[h3]カスタム都市を追加[/h3]\r\n\r\n「更に追加(ワークショップ説明参照)」には 1 つ以上の都市オブジェクトを入力できます。配列の角括弧は省略できます。\r\n\r\n[h3]都市情報をすべて指定[/h3]\r\n\r\nムンバイを例に、タイムゾーン、名前、座標を指定します。\r\n\r\n[code]\r\n{\"timeZone\":\"Asia/Kolkata\",\"name\":\"ムンバイ\",\"lat\":19.076,\"lon\":72.8777}\r\n[/code]\r\n\r\n[h3]タイムゾーンのみ指定[/h3]\r\n\r\nダブリンを例に、IANA タイムゾーンだけを指定します。都市名と座標は自動的に補完されます。\r\n\r\n[code]\r\n{\"timeZone\":\"Europe/Dublin\"}\r\n[/code]\r\n\r\n[b]timeZone[/b] は必須です。[b]name[/b]、[b]lat[/b]、[b]lon[/b] は省略できます。\r\n\r\n[h3]複数の都市を追加[/h3]\r\n\r\n都市オブジェクトをカンマで区切ります。\r\n\r\n[code]\r\n{\"timeZone\": \"Pacific/Honolulu\"},\r\n{\"timeZone\": \"America/Anchorage\"},\r\n{\"timeZone\": \"America/Los_Angeles\"},\r\n{\"timeZone\": \"America/Mexico_City\"},\r\n{\"timeZone\": \"America/New_York\"},\r\n\r\n{\"timeZone\": \"Europe/London\"},\r\n{\"timeZone\": \"Europe/Paris\"},\r\n{\"timeZone\": \"Europe/Istanbul\"},\r\n{\"timeZone\": \"Europe/Moscow\"},\r\n{\"timeZone\": \"Asia/Dubai\"},\r\n{\"timeZone\":\"Asia/Kolkata\",\"name\":\"ムンバイ\",\"lat\":19.076,\"lon\":72.8777},\r\n{\"timeZone\": \"Asia/Bangkok\"},\r\n{\"timeZone\":\"Asia/Shanghai\",\"name\":\"北京\",\"lat\":39.9042,\"lon\":116.4074},\r\n\r\n{\"timeZone\": \"America/Sao_Paulo\"},\r\n{\"timeZone\": \"America/Lima\"},\r\n{\"timeZone\": \"America/Santiago\"},\r\n\r\n{\"timeZone\": \"Africa/Johannesburg\"},\r\n{\"timeZone\": \"Australia/Sydney\"},\r\n{\"timeZone\": \"Pacific/Auckland\"},\r\n[/code]\r\n",
 	"file": "index.html",
 	"general": {
 		"localization": {
@@ -52,10 +52,10 @@
 				"ui_city_denver": "Denver(-7/-6)",
 				"ui_city_edmonton": "Edmonton(-6)",
 				"ui_city_mexico_city": "Mexico City(-6)",
-				"ui_city_winnipeg": "Winnipeg(-6/-5)",
 				"ui_city_chicago": "Chicago(-6/-5)",
 				"ui_city_matamoros": "Matamoros(-6/-5)",
 				"ui_city_easter": "Easter Island(-6/-5)",
+				"ui_city_winnipeg": "Winnipeg(-5)",
 				"ui_city_cancun": "Cancún(-5)",
 				"ui_city_bogota": "Bogotá(-5)",
 				"ui_city_rio_branco": "Rio Branco(-5)",
@@ -190,10 +190,10 @@
 				"ui_city_denver": "丹佛(-7/-6)",
 				"ui_city_edmonton": "埃德蒙顿(-6)",
 				"ui_city_mexico_city": "墨西哥城(-6)",
-				"ui_city_winnipeg": "温尼伯(-6/-5)",
 				"ui_city_chicago": "芝加哥(-6/-5)",
 				"ui_city_matamoros": "马塔莫罗斯(-6/-5)",
 				"ui_city_easter": "复活节岛(-6/-5)",
+				"ui_city_winnipeg": "温尼伯(-5)",
 				"ui_city_cancun": "坎昆(-5)",
 				"ui_city_bogota": "波哥大(-5)",
 				"ui_city_rio_branco": "里奥布郎库(-5)",
@@ -328,10 +328,10 @@
 				"ui_city_denver": "丹佛(-7/-6)",
 				"ui_city_edmonton": "艾德蒙吞(-6)",
 				"ui_city_mexico_city": "墨西哥市(-6)",
-				"ui_city_winnipeg": "溫尼伯(-6/-5)",
 				"ui_city_chicago": "芝加哥(-6/-5)",
 				"ui_city_matamoros": "馬塔莫羅斯(-6/-5)",
 				"ui_city_easter": "復活島(-6/-5)",
+				"ui_city_winnipeg": "溫尼伯(-5)",
 				"ui_city_cancun": "坎昆(-5)",
 				"ui_city_bogota": "波哥大(-5)",
 				"ui_city_rio_branco": "里約布蘭(-5)",
@@ -466,10 +466,10 @@
 				"ui_city_denver": "デンバー(-7/-6)",
 				"ui_city_edmonton": "エドモントン(-6)",
 				"ui_city_mexico_city": "メキシコシティー(-6)",
-				"ui_city_winnipeg": "ウィニペグ(-6/-5)",
 				"ui_city_chicago": "シカゴ(-6/-5)",
 				"ui_city_matamoros": "マタモロス(-6/-5)",
 				"ui_city_easter": "イースター島(-6/-5)",
+				"ui_city_winnipeg": "ウィニペグ(-5)",
 				"ui_city_cancun": "カンクン(-5)",
 				"ui_city_bogota": "ボゴタ(-5)",
 				"ui_city_rio_branco": "リオブランコ(-5)",
@@ -604,10 +604,10 @@
 				"ui_city_denver": "덴버(-7/-6)",
 				"ui_city_edmonton": "에드먼턴(-6)",
 				"ui_city_mexico_city": "멕시코 시티(-6)",
-				"ui_city_winnipeg": "위니펙(-6/-5)",
 				"ui_city_chicago": "시카고(-6/-5)",
 				"ui_city_matamoros": "마타모로스(-6/-5)",
 				"ui_city_easter": "이스터 섬(-6/-5)",
+				"ui_city_winnipeg": "위니펙(-5)",
 				"ui_city_cancun": "칸쿤(-5)",
 				"ui_city_bogota": "보고타(-5)",
 				"ui_city_rio_branco": "히우 브랑쿠(-5)",
@@ -742,10 +742,10 @@
 				"ui_city_denver": "Denver(-7/-6)",
 				"ui_city_edmonton": "Edmonton(-6)",
 				"ui_city_mexico_city": "Ciudad de México(-6)",
-				"ui_city_winnipeg": "Winnipeg(-6/-5)",
 				"ui_city_chicago": "Chicago(-6/-5)",
 				"ui_city_matamoros": "Matamoros(-6/-5)",
 				"ui_city_easter": "Isla de Pascua(-6/-5)",
+				"ui_city_winnipeg": "Winnipeg(-5)",
 				"ui_city_cancun": "Cancún(-5)",
 				"ui_city_bogota": "Bogotá(-5)",
 				"ui_city_rio_branco": "Río Branco(-5)",
@@ -880,10 +880,10 @@
 				"ui_city_denver": "Денвер(-7/-6)",
 				"ui_city_edmonton": "Эдмонтон(-6)",
 				"ui_city_mexico_city": "Мехико(-6)",
-				"ui_city_winnipeg": "Виннипег(-6/-5)",
 				"ui_city_chicago": "Чикаго(-6/-5)",
 				"ui_city_matamoros": "Матаморос(-6/-5)",
 				"ui_city_easter": "о-в Пасхи(-6/-5)",
+				"ui_city_winnipeg": "Виннипег(-5)",
 				"ui_city_cancun": "Канкун(-5)",
 				"ui_city_bogota": "Богота(-5)",
 				"ui_city_rio_branco": "Риу-Бранку(-5)",
@@ -1018,10 +1018,10 @@
 				"ui_city_denver": "Denver(-7/-6)",
 				"ui_city_edmonton": "Edmonton(-6)",
 				"ui_city_mexico_city": "Cidade do México(-6)",
-				"ui_city_winnipeg": "Winnipeg(-6/-5)",
 				"ui_city_chicago": "Chicago(-6/-5)",
 				"ui_city_matamoros": "Matamoros(-6/-5)",
 				"ui_city_easter": "Ilha de Páscoa(-6/-5)",
+				"ui_city_winnipeg": "Winnipeg(-5)",
 				"ui_city_cancun": "Cancún(-5)",
 				"ui_city_bogota": "Bogotá(-5)",
 				"ui_city_rio_branco": "Rio Branco(-5)",
@@ -1156,10 +1156,10 @@
 				"ui_city_denver": "Denver(-7/-6)",
 				"ui_city_edmonton": "Edmonton(-6)",
 				"ui_city_mexico_city": "Cidade do México(-6)",
-				"ui_city_winnipeg": "Winnipeg(-6/-5)",
 				"ui_city_chicago": "Chicago(-6/-5)",
 				"ui_city_matamoros": "Matamoros(-6/-5)",
 				"ui_city_easter": "Ilha de Páscoa(-6/-5)",
+				"ui_city_winnipeg": "Winnipeg(-5)",
 				"ui_city_cancun": "Cancún(-5)",
 				"ui_city_bogota": "Bogotá(-5)",
 				"ui_city_rio_branco": "Rio Branco(-5)",
@@ -1294,10 +1294,10 @@
 				"ui_city_denver": "Denver(-7/-6)",
 				"ui_city_edmonton": "Edmonton(-6)",
 				"ui_city_mexico_city": "Mexiko-Stadt(-6)",
-				"ui_city_winnipeg": "Winnipeg(-6/-5)",
 				"ui_city_chicago": "Chicago(-6/-5)",
 				"ui_city_matamoros": "Matamoros(-6/-5)",
 				"ui_city_easter": "Osterinsel(-6/-5)",
+				"ui_city_winnipeg": "Winnipeg(-5)",
 				"ui_city_cancun": "Cancún(-5)",
 				"ui_city_bogota": "Bogotá(-5)",
 				"ui_city_rio_branco": "Rio Branco(-5)",
@@ -1432,10 +1432,10 @@
 				"ui_city_denver": "Denver(-7/-6)",
 				"ui_city_edmonton": "Edmonton(-6)",
 				"ui_city_mexico_city": "Mexico(-6)",
-				"ui_city_winnipeg": "Winnipeg(-6/-5)",
 				"ui_city_chicago": "Chicago(-6/-5)",
 				"ui_city_matamoros": "Matamoros(-6/-5)",
 				"ui_city_easter": "Île de Pâques(-6/-5)",
+				"ui_city_winnipeg": "Winnipeg(-5)",
 				"ui_city_cancun": "Cancún(-5)",
 				"ui_city_bogota": "Bogotá(-5)",
 				"ui_city_rio_branco": "Rio Branco(-5)",
@@ -1576,10 +1576,6 @@
 						"value": "mexico_city"
 					},
 					{
-						"label": "ui_city_winnipeg",
-						"value": "winnipeg"
-					},
-					{
 						"label": "ui_city_chicago",
 						"value": "chicago"
 					},
@@ -1590,6 +1586,10 @@
 					{
 						"label": "ui_city_easter",
 						"value": "easter"
+					},
+					{
+						"label": "ui_city_winnipeg",
+						"value": "winnipeg"
 					},
 					{
 						"label": "ui_city_cancun",
@@ -1989,10 +1989,6 @@
 						"value": "mexico_city"
 					},
 					{
-						"label": "ui_city_winnipeg",
-						"value": "winnipeg"
-					},
-					{
 						"label": "ui_city_chicago",
 						"value": "chicago"
 					},
@@ -2003,6 +1999,10 @@
 					{
 						"label": "ui_city_easter",
 						"value": "easter"
+					},
+					{
+						"label": "ui_city_winnipeg",
+						"value": "winnipeg"
 					},
 					{
 						"label": "ui_city_cancun",
@@ -2402,10 +2402,6 @@
 						"value": "mexico_city"
 					},
 					{
-						"label": "ui_city_winnipeg",
-						"value": "winnipeg"
-					},
-					{
 						"label": "ui_city_chicago",
 						"value": "chicago"
 					},
@@ -2416,6 +2412,10 @@
 					{
 						"label": "ui_city_easter",
 						"value": "easter"
+					},
+					{
+						"label": "ui_city_winnipeg",
+						"value": "winnipeg"
 					},
 					{
 						"label": "ui_city_cancun",
@@ -2815,10 +2815,6 @@
 						"value": "mexico_city"
 					},
 					{
-						"label": "ui_city_winnipeg",
-						"value": "winnipeg"
-					},
-					{
 						"label": "ui_city_chicago",
 						"value": "chicago"
 					},
@@ -2829,6 +2825,10 @@
 					{
 						"label": "ui_city_easter",
 						"value": "easter"
+					},
+					{
+						"label": "ui_city_winnipeg",
+						"value": "winnipeg"
 					},
 					{
 						"label": "ui_city_cancun",
@@ -3228,10 +3228,6 @@
 						"value": "mexico_city"
 					},
 					{
-						"label": "ui_city_winnipeg",
-						"value": "winnipeg"
-					},
-					{
 						"label": "ui_city_chicago",
 						"value": "chicago"
 					},
@@ -3242,6 +3238,10 @@
 					{
 						"label": "ui_city_easter",
 						"value": "easter"
+					},
+					{
+						"label": "ui_city_winnipeg",
+						"value": "winnipeg"
 					},
 					{
 						"label": "ui_city_cancun",
@@ -3641,10 +3641,6 @@
 						"value": "mexico_city"
 					},
 					{
-						"label": "ui_city_winnipeg",
-						"value": "winnipeg"
-					},
-					{
 						"label": "ui_city_chicago",
 						"value": "chicago"
 					},
@@ -3655,6 +3651,10 @@
 					{
 						"label": "ui_city_easter",
 						"value": "easter"
+					},
+					{
+						"label": "ui_city_winnipeg",
+						"value": "winnipeg"
 					},
 					{
 						"label": "ui_city_cancun",
